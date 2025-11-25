@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  
+    <title>Calculadora de Tarifa Residencial CESPT </title>
+    <link rel="stylesheet" type="text/css" href="Tarifa.css">
+    <meta charset="utf-8">
+</head > 
+<body>
+    <div class="container">
+        <h1>Calculadora de Tarifa Residencial </h1>
+        <img src="cespt.jpeg" height="500px">
+
+        <br>
+
+        <form><select id="opciones" name="opciones">  
+        <option value="r">residencial</option>
+        <option value="i">industrial</option>
+         <option value="c">comercial</option>
+        </select>   </form>
+<br>
+        <div class="form-group">
+            <label for="metrosCUB">Consumo Estimado (m³):</label>
+            <input type="number" id="metrosCUB" name="consumo-estimado" required>
+        </div>
+
+        <button onclick="CalcularTarifa()">Calcular Tarifa Estimada</button>
+
+        <div id="resultado-tarifa">
+            <h2>Tarifa Estimada</h2>
+            <p>Su consumo estimado es de: <span id="consumo-resultado">0</span> m³</p>
+            <p>La tarifa aplicable (aproximada) es: <span id="tarifa-resultado">No determinada</span></p>
+
+            <br>
+            <img src="cespt2.jpeg">
+        </div>
+    </div>
+
+    <script >
+        function CalcularTarifa() {
+            let metrosCUB = parseInt(document.getElementById("metrosCUB").value);
+            let tarifa = 0;
+
+            if (isNaN(metrosCUB) || metrosCUB < 0) {
+                alert("Por favor ingresa un número válido de metros cúbicos.");
+                return;
+            }
+
+            if (metrosCUB <= 5) {
+                tarifa = 150.71;
+            } else if (metrosCUB <= 10) {
+                tarifa = (metrosCUB - 5) * 30.52 + 150.71;
+            } else if (metrosCUB <= 15) {
+                tarifa = (metrosCUB - 10) * 31.17 + 303.31;
+            } else if (metrosCUB <= 20) {
+                tarifa = (metrosCUB - 15) * 50.59 + 459.16;
+            } else if (metrosCUB <= 25) {
+                tarifa = (metrosCUB - 20) * 84.84 + 712.11;
+            } else if (metrosCUB <= 30) {
+                tarifa = (metrosCUB - 25) * 87.72 + 1136.31;
+            } else if (metrosCUB <= 35) {
+                tarifa = (metrosCUB - 30) * 110.86 + 1574.91;
+            } else if (metrosCUB <= 40) {
+                tarifa = (metrosCUB - 35) * 111.81 + 2129.21;
+            } else if (metrosCUB <= 45) {
+                tarifa = (metrosCUB - 40) * 126.40 + 2688.26;
+            } else if (metrosCUB <= 50) {
+                tarifa = (metrosCUB - 45) * 126.84 + 3320.26;
+            } else if (metrosCUB <= 60) {
+                tarifa = (metrosCUB - 50) * 147.71 + 3954.46;
+            } else {
+                tarifa = (metrosCUB - 60) * 148.77 + 5431.56;
+            }
+
+            // Mostrar resultados
+            document.getElementById('resultado-tarifa').style.display = 'block';
+            document.getElementById('consumo-resultado').textContent = metrosCUB.toFixed(2);
+            document.getElementById('tarifa-resultado').textContent = tarifa.toFixed(2);
+        }
+    </script>
+</body>
+</html>
